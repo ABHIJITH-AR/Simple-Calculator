@@ -1,5 +1,3 @@
-// Safe recursive-descent math parser & calculator controller with persistent history
-
 const OPERATORS = new Set(['+', '-', '*', '/']);
 
 function formatCalculatorNumber(num) {
@@ -32,7 +30,7 @@ function formatDisplayExpression(raw) {
   return raw
     .replace(/\*/g, ' × ')
     .replace(/\//g, ' ÷ ')
-    .replace(/\+/g, ' + ')
+    .replace(/(?<!e)\+/g, ' + ')
     .replace(/(?<!^|e)-/g, ' − ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -198,6 +196,14 @@ function extractTrailingDisplay(expr) {
   return '0';
 }
 
+function saveHistory() {
+  try {
+    localStorage.setItem('calc_history_v1', JSON.stringify(state.history));
+  } catch {
+    // Storage may be unavailable (private mode, blocked storage); keep history in memory.
+  }
+}
+
 // App State
 const state = {
   expression: '',
@@ -306,7 +312,7 @@ function renderHistory() {
     delBtn.textContent = 'Delete';
     delBtn.addEventListener('click', () => {
       state.history = state.history.filter((h) => h.id !== item.id);
-      localStorage.setItem('calc_history_v1', JSON.stringify(state.history));
+      saveHistory();
       renderUI();
     });
 
@@ -504,7 +510,9 @@ function evaluate() {
   state.justEvaluated = true;
   state.hasError = false;
 
-  if (/[+\-*/%]/.test(sanitized)) {
+  const isCalculation =
+    sanitized.includes('%') || /(?<=[0-9.%])[+\-*/]/.test(sanitized);
+  if (isCalculation) {
     const item = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       expression: prettyExpr,
@@ -512,7 +520,7 @@ function evaluate() {
       timestamp: new Date().toISOString(),
     };
     state.history = [item, ...state.history].slice(0, 50);
-    localStorage.setItem('calc_history_v1', JSON.stringify(state.history));
+    saveHistory();
   }
 
   renderUI();
@@ -550,7 +558,7 @@ historyOverlay.addEventListener('click', () => {
 
 document.getElementById('clear-all-history-btn').addEventListener('click', () => {
   state.history = [];
-  localStorage.setItem('calc_history_v1', '[]');
+  saveHistory();
   renderUI();
 });
 
