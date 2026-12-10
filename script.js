@@ -609,5 +609,5 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Initial Render
+
 renderUI();
