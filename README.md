@@ -19,7 +19,7 @@ A clean, modern dark-mode web calculator built with pure HTML, CSS, and JavaScri
 ## Project Structure
 
 ```
-Simple Calculator
+Simple-Calculator/
 ├── index.html   # Calculator layout, SVG icons, and history drawer markup
 ├── index.css    # Dark-mode theme, gradient display frame, pill button styling, and responsive grid
 ├── script.js    # Recursive-descent math parser, calculator state logic, keyboard bindings, and localStorage history management
