@@ -1,47 +1,28 @@
-# Simple Calculator 2026
+# Simple Calculator
 
-A beautiful, dark-themed, and highly responsive single-screen calculator featuring fully persistent historic records, individual history item deletion, and clear-all features.
+A clean, modern dark-mode web calculator built with pure HTML, CSS, and JavaScript. It features a gradient-bordered display screen, pill-shaped tactile keys, keyboard input support, and a persistent calculation history drawer.
 
-Built under supreme design standards to deliver an effortless browser-based computation workflow.
+## Features
 
----
+- **Basic Arithmetic**: Supports addition (`+`), subtraction (`−`), multiplication (`×`), division (`÷`), percentages (`%`), and decimal numbers.
+- **Live Formula & Auto-Scaling Display**: Shows the active expression above the primary readout with tabular numbers that automatically scale for long values.
+- **Persistent Calculation History**: Automatically saves completed calculations to `localStorage` with options to **Recall** a past result, **Delete** individual entries, or **Clear All History**.
+- **Full Keyboard Support**:
+  - `0`–`9` and `.` for numbers and decimals
+  - `+`, `-`, `*`, `/`, `%` for operators
+  - `Enter` or `=` to evaluate
+  - `Backspace` to delete the last character
+  - `Esc` or `Delete` to clear (or close the history drawer if open)
+- **Error Handling**: Safely evaluates expressions with a custom recursive-descent parser and clearly reports division by zero, syntax errors, and numeric overflow.
+- **Responsive Design**: Adapts cleanly across mobile and desktop screens.
 
-## 🎨 Design & Aesthetic Choices
+## Project Structure
 
-*   **Dark Modern Canvas**: Built on an ambient anthracite/charcoal backdrop ([#0A0A0B]) featuring dynamic mesh glowing radial blur segments in the background.
-*   **Vibrant Interactive Indicators**: Integrated soft purple and indigo accents for operations and active buttons, giving direct user action focus.
-*   **Sleek Layout**: Standard layout centering a tactile button panel with generous negative spacing and subtle drop shadows.
-*   **OLED LCD Simulator Screen**: Displays live running mathematical formulas above high-contrast, dynamically scaling numbers.
+- `index.html` — Calculator layout, SVG icons, and history drawer markup
+- `index.css` — Dark-mode theme, gradient display frame, pill button styling, and responsive grid
+- `script.js` — Recursive-descent math parser, calculator state logic, keyboard bindings, and `localStorage` history management
 
----
+## Getting Started
 
-## ✨ Features
-
-*   **Persistent calculation history drawer**: Side overlay log tracking all recent formulas and outcomes, with a "Recall" functionality.
-*   **Individual & Bulk History Removal**: Supports deletion of specific calculation items or entire logs with a simple click.
-*   **Comprehensive Operations Map**: Full keyboard support. Type digits or operations on your physical keyboard to execute calculations instantly.
-
----
-
-## ⌨️ Keyboard Operations Map
-
-To calculate at physical speeds, use the direct physical binding keys inside the workspace:
-
-| Key Binding | Functionality |
-| :--- | :--- |
-| **`0` - `9`** | Real-time Digit Inputs |
-| **`+` , `-` , `*` , `/`** | Standard Operations |
-| **`.`** | Floating point decimal insertion |
-| **`Backspace`** | Erasure of last input digit |
-| **`Enter` or `=`** | Evaluate formula equation |
-| **`Esc` or `Delete`** | All Clear (AC) resets computation registers |
-
----
-
-## 🛠️ Technology Stack
-
-*   **React 18 & TypeScript**: Ensures bulletproof runtime typing and modern component composition.
-*   **Vite**: Extremely lighting-fast dev and release bundling.
-*   **Tailwind CSS**: Modern utility styling providing custom responsive breakpoints and layout density.
-*   **Motion**: Rich high-performance element transitions.
-*   **Lucide React**: Clean vector-drawn glyphs for status panels.
+1. Clone or download the repository containing `index.html`, `index.css`, `script.js`, and `README.md`.
+2. Serve the folder with any static web server (or deploy directly to GitHub Pages, Netlify, or Vercel).

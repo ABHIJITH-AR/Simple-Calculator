@@ -1,0 +1,5 @@
+{
+  "name": "Simple Calculator",
+  "description": "A clean, modern dark-mode calculator with calculation history and keyboard input.",
+  "requestFramePermissions": []
+}
