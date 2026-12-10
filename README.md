@@ -18,11 +18,14 @@ A clean, modern dark-mode web calculator built with pure HTML, CSS, and JavaScri
 
 ## Project Structure
 
-- `index.html` — Calculator layout, SVG icons, and history drawer markup
-- `index.css` — Dark-mode theme, gradient display frame, pill button styling, and responsive grid
-- `script.js` — Recursive-descent math parser, calculator state logic, keyboard bindings, and `localStorage` history management
+```
+Simple Calculator
+├── index.html   # Calculator layout, SVG icons, and history drawer markup
+├── index.css    # Dark-mode theme, gradient display frame, pill button styling, and responsive grid
+├── script.js    # Recursive-descent math parser, calculator state logic, keyboard bindings, and localStorage history management
+```
 
 ## Getting Started
 
 1. Clone or download the repository containing `index.html`, `index.css`, `script.js`, and `README.md`.
-2. Serve the folder with any static web server (or deploy directly to GitHub Pages, Netlify, or Vercel).
+2. Open `index.html` directly in your browser, or serve the folder with any static web server (or deploy directly to GitHub Pages, Netlify, or Vercel).
