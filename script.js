@@ -27,13 +27,17 @@ function normalizeExpression(raw) {
 }
 
 function formatDisplayExpression(raw) {
-  return raw
-    .replace(/\*/g, ' × ')
-    .replace(/\//g, ' ÷ ')
-    .replace(/(?<!e)\+/g, ' + ')
-    .replace(/(?<!^|e)-/g, ' − ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let out = '';
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    const prev = i > 0 ? raw[i - 1] : '';
+    if (ch === '*') out += ' × ';
+    else if (ch === '/') out += ' ÷ ';
+    else if (ch === '+' && prev !== 'e') out += ' + ';
+    else if (ch === '-' && i > 0 && prev !== 'e') out += ' − ';
+    else out += ch;
+  }
+  return out.replace(/\s+/g, ' ').trim();
 }
 
 function tokenize(expr) {
@@ -202,6 +206,15 @@ function saveHistory() {
   } catch {
     // Storage may be unavailable (private mode, blocked storage); keep history in memory.
   }
+}
+
+// True when the expression has a real operation (not just a negative number or exponent)
+function isCalculationExpr(expr) {
+  if (expr.includes('%')) return true;
+  for (let i = 1; i < expr.length; i++) {
+    if ('+-*/'.includes(expr[i]) && /[0-9.%]/.test(expr[i - 1])) return true;
+  }
+  return false;
 }
 
 // App State
@@ -510,9 +523,7 @@ function evaluate() {
   state.justEvaluated = true;
   state.hasError = false;
 
-  const isCalculation =
-    sanitized.includes('%') || /(?<=[0-9.%])[+\-*/]/.test(sanitized);
-  if (isCalculation) {
+  if (isCalculationExpr(sanitized)) {
     const item = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       expression: prettyExpr,
@@ -608,6 +619,5 @@ window.addEventListener('keydown', (e) => {
     }
   }
 });
-
 
 renderUI();
